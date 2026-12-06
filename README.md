@@ -61,18 +61,9 @@ docker run --rm symmaries-toolchain:binary --help
 - `--rm` automatically removes the container when it exits.
 - `--help` displays the Symmaries help information.
 
-## Run the Example Analysis
+## Step 4: Run the tool
 
-Remove previous output:
-
-```powershell
-Remove-Item -Recurse -Force ".\Example2\Syrs" -ErrorAction SilentlyContinue
-```
-
-- `Remove-Item` deletes files or folders.
-- `-Recurse` deletes all contents within the directory.
-- `-Force` removes hidden or read-only files.
-- `-ErrorAction SilentlyContinue` suppresses errors if the directory does not exist.
+Make sure to remove previous output from the output folder, i.e., all files with .meth, .secsums or .secsum extensions.
 
 Set analysis path:
 
@@ -109,7 +100,7 @@ docker run --rm `
 
 **Note:** The backtick character (`) allows a PowerShell command to continue onto the next line.
 
-Expected output:
+Expected output message:
 
 ```text
 Running JSymCompiler frontend
@@ -125,15 +116,7 @@ JSymCompiler and Symmaries analysis completed successfully
 
 Inspect results:
 
-```powershell
-Get-ChildItem ".\Example2\Syrs\Meth" -Filter "*.secsum" |
-Select-Object Name, Length
-```
-
-- `Get-ChildItem` lists files in a folder.
-- `-Filter "*.secsum"` shows only Symmaries summary files.
-- `|` passes results to another command.
-- `Select-Object Name, Length` displays only the file name and size.
+Go to the output directory and find *.secsum files. For each method, there should be a .secsum file that shows the analysis results for that specific method. 
 
 
 ## Running Your Own Analysis
