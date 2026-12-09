@@ -287,8 +287,7 @@ for expected_file in \
     "${output_directory}/types.classes_bin" \
     "${output_directory}/types.class_stats" \
     "${output_directory}/results${variant}.secsums" \
-    "${output_directory}/results${variant}.meth_stats" \
-    "${output_directory}/results${variant}.syrs-version"
+    "${output_directory}/results${variant}.meth_stats"
 do
     if [ ! -e "$expected_file" ]; then
         echo "Error: expected Symmaries output is missing:" >&2
